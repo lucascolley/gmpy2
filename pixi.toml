@@ -1,0 +1,22 @@
+[workspace]
+channels = ["https://prefix.dev/conda-forge"]
+preview = ["pixi-build"]
+
+[package]
+version = "2.3.1.dev0"
+
+[package.build.backend]
+name = "pixi-build-python"
+version = "*"
+
+[package.build.config]
+compilers = ["c"]
+
+[package.host-dependencies]
+python.git = "https://github.com/python/cpython.git"
+python.subdirectory = "Tools/pixi-packages/asan"
+uv = "*"
+setuptools = "*"
+gmp = "*"
+mpfr = "*"
+mpc = "*"
